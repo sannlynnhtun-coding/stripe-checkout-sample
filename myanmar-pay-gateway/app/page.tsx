@@ -5,8 +5,12 @@ export default function HomePage() {
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="bg-[#0b4ea2] text-white">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2 font-bold">
-            <span className="px-2 py-0.5 rounded bg-white text-[#0b4ea2] text-xs font-extrabold">MM PAY</span>
+          <div className="flex items-center gap-2.5 font-bold">
+            <img
+              src="/logo.svg"
+              alt="MyanmarPay Gateway logo"
+              className="w-8 h-8 rounded-lg shadow-sm"
+            />
             <span>MyanmarPay Gateway</span>
           </div>
           <nav className="flex items-center gap-4 text-sm font-medium">
