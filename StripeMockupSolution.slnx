@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EcomStore.Web/EcomStore.Web.csproj" />
+  <Project Path="StripeMockup.Web/StripeMockup.Web.csproj" />
+</Solution>
