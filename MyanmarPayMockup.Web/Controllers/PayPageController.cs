@@ -25,13 +25,33 @@ public class PayPageController : Controller
         return View(session);
     }
 
-    [HttpPost("{id}/complete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Complete(string id, string provider, string phoneOrAccount)
+    [HttpPost("{id}/send-otp")]
+    public IActionResult SendOtp(string id)
     {
         var session = _store.GetSession(id);
         if (session is null)
             return NotFound();
+
+        var otp = Random.Shared.Next(100000, 999999).ToString();
+        session.GeneratedOtp = otp;
+
+        return Ok(new { otp });
+    }
+
+    [HttpPost("{id}/complete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Complete(string id, string provider, string phoneOrAccount, string? otpCode)
+    {
+        var session = _store.GetSession(id);
+        if (session is null)
+            return NotFound();
+
+        if (string.IsNullOrWhiteSpace(session.GeneratedOtp) ||
+            !string.Equals(otpCode?.Trim(), session.GeneratedOtp, StringComparison.Ordinal))
+        {
+            TempData["OtpError"] = "Invalid or missing OTP. Click 'Send OTP' and enter the 6-digit code.";
+            return RedirectToAction(nameof(Pay), new { id });
+        }
 
         if (session.Status == "open")
         {

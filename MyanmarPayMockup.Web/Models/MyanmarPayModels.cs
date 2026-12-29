@@ -34,6 +34,8 @@ public class MyanmarPaySession
 
     public string? TransactionRef { get; set; }
 
+    public string? GeneratedOtp { get; set; }
+
     public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
 }
 
