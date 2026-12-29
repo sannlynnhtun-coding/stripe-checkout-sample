@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -36,10 +37,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-[var(--color-rule)] bg-[var(--color-paper)]">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="font-display font-semibold text-base flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 bg-[var(--color-accent)] inline-block" />
-            <span>MyanmarPay Gateway</span>
-          </Link>
+          <BrandLogo />
           <Link href="/register" className="cobalt-link text-sm">Register merchant</Link>
         </div>
       </header>

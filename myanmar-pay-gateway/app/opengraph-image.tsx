@@ -1,84 +1,105 @@
-import { ImageResponse } from "next/og";
+import { ImageResponse } from 'next/og';
 
-export const alt = "MyanmarPay Gateway - Myanmar Payment Gateway for Merchants";
+export const alt = 'MyanmarPay Gateway — Myanmar Wallet & Bank Payment API';
 export const size = {
   width: 1200,
   height: 630,
 };
-export const contentType = "image/png";
+export const contentType = 'image/png';
 
 export default function OpenGraphImage() {
   return new ImageResponse(
     (
       <div
         style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "64px",
-          background: "linear-gradient(135deg, #072f66 0%, #0b4ea2 55%, #1266cc 100%)",
-          color: "#ffffff",
-          fontFamily: "sans-serif",
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '56px 64px',
+          background: '#f7f9fc',
+          color: '#192136',
+          fontFamily: 'sans-serif',
+          borderTop: '10px solid #2356d6',
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+        {/* Top bar */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div
+              style={{
+                width: '56px',
+                height: '56px',
+                background: '#2356d6',
+                borderRadius: '10px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#ffffff',
+                fontSize: '26px',
+                fontWeight: 800,
+              }}
+            >
+              M
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.02em' }}>
+                MyanmarPay Gateway
+              </span>
+              <span style={{ fontSize: '16px', color: '#5c667d' }}>
+                myanmar-pay-gateway.vercel.app
+              </span>
+            </div>
+          </div>
+
           <div
             style={{
-              width: "72px",
-              height: "72px",
-              borderRadius: "18px",
-              background: "#ffffff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#0b4ea2",
-              fontSize: "28px",
-              fontWeight: 900,
-              letterSpacing: "-0.04em",
+              padding: '8px 16px',
+              background: '#192136',
+              color: '#93b8fa',
+              borderRadius: '6px',
+              fontSize: '16px',
+              fontFamily: 'monospace',
             }}
           >
-            MM
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: "30px", fontWeight: 800, letterSpacing: "-0.02em" }}>
-              MyanmarPay Gateway
-            </span>
-            <span style={{ fontSize: "18px", color: "#bae6fd" }}>
-              Unified Merchant Payment Platform
-            </span>
+            POST /api/v1/payments/sessions
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "920px" }}>
-          <div style={{ fontSize: "54px", fontWeight: 800, lineHeight: 1.12, letterSpacing: "-0.03em" }}>
-            Accept Myanmar Digital Payments Effortlessly
+        {/* Center headline */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '960px' }}>
+          <div
+            style={{
+              fontSize: '56px',
+              fontWeight: 700,
+              lineHeight: 1.08,
+              letterSpacing: '-0.03em',
+              color: '#192136',
+            }}
+          >
+            Myanmar wallet &amp; bank payments, gated by verified shops.
           </div>
-          <div style={{ fontSize: "24px", color: "#e0f2fe", lineHeight: 1.4 }}>
-            Register your shop, verify callback URLs, and accept local wallets and bank transfers in one integration.
+          <div style={{ fontSize: '22px', color: '#475269', lineHeight: 1.45 }}>
+            Merchant onboarding, admin approval, callback URL verification, and 2-step OTP checkout in one REST API.
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
-          {["KBZPay", "AYA Pay", "WavePay", "uabPay", "CB Pay", "Myanmar Banks"].map(
-            (provider) => (
-              <div
-                key={provider}
-                style={{
-                  padding: "10px 20px",
-                  borderRadius: "9999px",
-                  background: "rgba(255, 255, 255, 0.14)",
-                  border: "1px solid rgba(255, 255, 255, 0.28)",
-                  fontSize: "18px",
-                  fontWeight: 600,
-                  color: "#ffffff",
-                }}
-              >
-                {provider}
-              </div>
-            )
-          )}
+        {/* Bottom ruled provider strip */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderTop: '1px solid #d9e0ec',
+            paddingTop: '24px',
+            fontSize: '18px',
+            fontFamily: 'monospace',
+            color: '#2356d6',
+          }}
+        >
+          <span>KBZPay · AYA Pay · WavePay · uabPay · CB Pay · MAB · Yoma</span>
+          <span style={{ color: '#5c667d' }}>REST + Webhooks</span>
         </div>
       </div>
     ),

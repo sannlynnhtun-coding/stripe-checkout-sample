@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import AsciiField from '@/components/AsciiField';
+import BrandLogo from '@/components/BrandLogo';
 
 const ENDPOINTS = [
   {
@@ -44,10 +45,7 @@ export default function HomePage() {
     <div className="min-h-screen flex flex-col">
       <header className="border-b border-[var(--color-rule)] bg-[var(--color-paper)] sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="font-display font-semibold text-base tracking-tight text-[var(--color-ink)] flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 bg-[var(--color-accent)] inline-block" />
-            <span>MyanmarPay Gateway</span>
-          </Link>
+          <BrandLogo />
           <nav className="flex items-center gap-6 text-sm">
             <Link href="/docs" className="cobalt-link">Docs</Link>
             <Link href="/register" className="cobalt-link">Register</Link>

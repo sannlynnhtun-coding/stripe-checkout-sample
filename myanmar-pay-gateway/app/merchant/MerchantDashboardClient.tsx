@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import BrandLogo from '@/components/BrandLogo';
 import type { MerchantUrls } from '@/lib/types';
 
 interface Props {
@@ -76,10 +77,7 @@ export default function MerchantDashboardClient({ merchant, initialUrls }: Props
       <header className="border-b border-[var(--color-rule)] bg-[var(--color-paper)]">
         <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/" className="font-display font-semibold text-base flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 bg-[var(--color-accent)] inline-block" />
-              <span>MyanmarPay</span>
-            </Link>
+            <BrandLogo label="MyanmarPay" />
             <span className="text-[var(--color-rule-2)]">/</span>
             <span className="text-sm text-[var(--color-ink-2)]">{merchant.businessName}</span>
           </div>
