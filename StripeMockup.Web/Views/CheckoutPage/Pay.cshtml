@@ -1,0 +1,82 @@
+@model MockCheckoutSession
+
+@{
+    ViewData["Title"] = "Stripe Mockup Checkout";
+    var total = Model.Amount * Model.Quantity;
+}
+
+<div class="container py-5" style="max-width: 820px;">
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body p-4">
+                    <span class="badge bg-primary mb-2">STRIPE MOCKUP</span>
+                    <h5 class="text-muted mb-1">Pay EcomStore</h5>
+                    <h2 class="fw-bold mb-3">
+                        @total.ToString("0.00") @Model.Currency
+                        @if (Model.Mode == "subscription" && !string.IsNullOrEmpty(Model.BillingInterval))
+                        {
+                            <small class="fs-6 text-muted fw-normal">/ @Model.BillingInterval</small>
+                        }
+                    </h2>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>@Model.ProductName (x@Model.Quantity)</span>
+                        <strong>@total.ToString("0.00") @Model.Currency</strong>
+                    </div>
+
+                    <div class="small text-muted">
+                        Mode: <code>@Model.Mode</code><br />
+                        Session: <code>@Model.Id</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="mb-3">Pay with card (Mock)</h4>
+
+                    <form asp-controller="CheckoutPage" asp-action="Complete" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" value="@Model.CustomerEmail" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Card number</label>
+                            <input type="text" name="cardNumber" class="form-control" value="4242 4242 4242 4242" required />
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <label class="form-label">Expiry</label>
+                                <input type="text" class="form-control" value="12 / 29" required />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">CVC</label>
+                                <input type="text" class="form-control" value="424" required />
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                            Pay @total.ToString("0.00") @Model.Currency
+                        </button>
+                    </form>
+
+                    <form asp-controller="CheckoutPage" asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="mt-2">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-secondary w-100">
+                            Cancel and return to store
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
