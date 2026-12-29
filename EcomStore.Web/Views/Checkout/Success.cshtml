@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Payment Submitted";
+}
+
+<div class="container py-5" style="max-width: 600px;">
+    <div class="card shadow-sm border-success">
+        <div class="card-body p-4 text-center">
+            <h2 class="text-success mb-3">Checkout Completed</h2>
+            <p class="mb-3">
+                Your payment was submitted to Stripe Mockup. Order status is updated via the asynchronous webhook.
+            </p>
+            @if (ViewBag.SessionId != null)
+            {
+                <p class="small text-muted">
+                    Session ID: <code>@ViewBag.SessionId</code>
+                </p>
+            }
+            <div class="d-flex justify-content-center gap-2 mt-4">
+                <a asp-controller="Orders" asp-action="Index" class="btn btn-primary">View Orders</a>
+                <a asp-controller="Subscriptions" asp-action="Index" class="btn btn-outline-primary">View Subscriptions</a>
+                <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">Back to Store</a>
+            </div>
+        </div>
+    </div>
+</div>

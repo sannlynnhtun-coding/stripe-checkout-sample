@@ -1,0 +1,50 @@
+@model IReadOnlyList<StoreOrder>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<div class="container py-4">
+    <h2 class="mb-3">Orders</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No orders yet. Visit the <a asp-controller="Products" asp-action="Index">Catalog</a> to place an order.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Order No</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Session ID</th>
+                        <th>Created (UTC)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        <tr>
+                            <td><code>@o.OrderNo</code></td>
+                            <td>@o.ProductName</td>
+                            <td>@o.Quantity</td>
+                            <td>@o.TotalAmount.ToString("0.00") @o.Currency</td>
+                            <td>
+                                <span class="badge @(o.OrderStatus == "Paid" ? "bg-success" : o.OrderStatus == "Pending" ? "bg-warning text-dark" : "bg-danger")">
+                                    @o.OrderStatus
+                                </span>
+                            </td>
+                            <td><code>@o.StripeSessionId</code></td>
+                            <td>@o.CreatedDateTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

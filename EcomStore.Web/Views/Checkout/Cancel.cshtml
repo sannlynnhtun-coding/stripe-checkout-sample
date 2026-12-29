@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Checkout Cancelled";
+}
+
+<div class="container py-5" style="max-width: 600px;">
+    <div class="card shadow-sm border-warning">
+        <div class="card-body p-4 text-center">
+            <h2 class="text-warning mb-3">Checkout Cancelled</h2>
+            <p class="mb-4">
+                You cancelled the payment on the Stripe Mockup checkout page. No charge was made.
+            </p>
+            <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Return to Store</a>
+        </div>
+    </div>
+</div>

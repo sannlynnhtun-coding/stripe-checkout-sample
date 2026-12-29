@@ -1,0 +1,54 @@
+@model IReadOnlyList<StoreSubscription>
+
+@{
+    ViewData["Title"] = "Subscriptions";
+}
+
+<div class="container py-4">
+    <h2 class="mb-3">Subscriptions</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No subscriptions yet. Purchase a recurring plan from the <a asp-controller="Products" asp-action="Index">Catalog</a>.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Plan</th>
+                        <th>Stripe Subscription ID</th>
+                        <th>Status</th>
+                        <th>Created (UTC)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@s.ProductName</td>
+                            <td><code>@s.StripeSubscriptionId</code></td>
+                            <td>
+                                <span class="badge @(s.SubscriptionStatus == "Active" ? "bg-success" : "bg-secondary")">
+                                    @s.SubscriptionStatus
+                                </span>
+                            </td>
+                            <td>@s.CreatedDateTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td>
+                                @if (s.SubscriptionStatus == "Active")
+                                {
+                                    <form asp-controller="Subscriptions" asp-action="Cancel" asp-route-id="@s.SubscriptionId" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
