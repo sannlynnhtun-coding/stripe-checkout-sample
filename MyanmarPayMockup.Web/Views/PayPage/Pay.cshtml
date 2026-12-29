@@ -1,0 +1,97 @@
+@model MyanmarPaySession
+
+@{
+    ViewData["Title"] = "MyanmarPay Checkout";
+    var total = Model.Amount * Model.Quantity;
+    var providers = ViewBag.Providers as IReadOnlyList<(string Code, string Name, string Category)>
+        ?? Array.Empty<(string, string, string)>();
+}
+
+<div class="container py-5" style="max-width: 860px;">
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm bg-light">
+                <div class="card-body p-4">
+                    <span class="badge bg-success mb-2">MYANMARPAY MOCKUP</span>
+                    <h5 class="text-muted mb-1">Pay EcomStore</h5>
+                    <h2 class="fw-bold mb-3">
+                        @total.ToString("0.00") @Model.Currency
+                        @if (Model.Mode == "subscription" && !string.IsNullOrEmpty(Model.BillingInterval))
+                        {
+                            <small class="fs-6 text-muted fw-normal">/ @Model.BillingInterval</small>
+                        }
+                    </h2>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>@Model.ProductName (x@Model.Quantity)</span>
+                        <strong>@total.ToString("0.00") @Model.Currency</strong>
+                    </div>
+
+                    <div class="small text-muted">
+                        Order Ref: <code>@Model.ClientReferenceId</code><br />
+                        Session: <code>@Model.Id</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h4 class="mb-3">Select Myanmar Wallet or Bank</h4>
+
+                    <form asp-controller="PayPage" asp-action="Complete" asp-route-id="@Model.Id" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Payment Provider</label>
+                            <div class="row g-2">
+                                @for (int i = 0; i < providers.Count; i++)
+                                {
+                                    var p = providers[i];
+                                    <div class="col-6">
+                                        <div class="form-check border rounded p-2">
+                                            <input class="form-check-input ms-1"
+                                                   type="radio"
+                                                   name="provider"
+                                                   id="provider_@p.Code"
+                                                   value="@p.Code"
+                                                   @(i == 0 ? "checked" : "") />
+                                            <label class="form-check-label ms-2" for="provider_@p.Code">
+                                                <strong>@p.Name</strong>
+                                                <div class="small text-muted">@p.Category</div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number or Bank Account</label>
+                            <input type="text"
+                                   name="phoneOrAccount"
+                                   class="form-control"
+                                   value="09 790 123 456"
+                                   placeholder="09xxxxxxxxx or Account No"
+                                   required />
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                            Pay @total.ToString("0.00") @Model.Currency Now
+                        </button>
+                    </form>
+
+                    <form asp-controller="PayPage" asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="mt-2">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-outline-secondary w-100">
+                            Cancel and return to store
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

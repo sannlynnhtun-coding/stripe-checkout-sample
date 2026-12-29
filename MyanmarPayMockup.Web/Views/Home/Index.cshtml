@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "MyanmarPay Mockup Dashboard";
+    var sessions = ViewBag.Sessions as IReadOnlyList<MyanmarPaySession> ?? Array.Empty<MyanmarPaySession>();
+    var logs = ViewBag.WebhookLogs as IReadOnlyList<MyanmarPayWebhookLog> ?? Array.Empty<MyanmarPayWebhookLog>();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-0">MyanmarPay Mockup Gateway</h2>
+            <p class="text-muted mb-0">KBZPay · AYA Pay · WavePay · uabPay · CB Pay · MAB · Yoma Bank</p>
+        </div>
+        <span class="badge bg-success fs-6">Running</span>
+    </div>
+
+    <h4 class="mb-3">Payment Sessions (@sessions.Count)</h4>
+    <div class="table-responsive mb-5">
+        <table class="table table-bordered table-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Session ID</th>
+                    <th>Product</th>
+                    <th>Provider</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Created (UTC)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in sessions)
+                {
+                    <tr>
+                        <td><code>@s.Id</code></td>
+                        <td>@s.ProductName (x@s.Quantity)</td>
+                        <td>@(s.SelectedProvider ?? "-")</td>
+                        <td>@((s.Amount * s.Quantity).ToString("0.00")) @s.Currency</td>
+                        <td>
+                            <span class="badge @(s.Status == "complete" ? "bg-success" : s.Status == "open" ? "bg-warning text-dark" : "bg-danger")">
+                                @s.Status
+                            </span>
+                        </td>
+                        <td>@s.CreatedUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h4 class="mb-3">Webhook Deliveries (@logs.Count)</h4>
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Event ID</th>
+                    <th>Provider</th>
+                    <th>Target URL</th>
+                    <th>Result</th>
+                    <th>Sent (UTC)</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var log in logs)
+                {
+                    <tr>
+                        <td><code>@log.EventId</code></td>
+                        <td>@log.Provider</td>
+                        <td><code>@log.TargetUrl</code></td>
+                        <td>
+                            @if (log.Success)
+                            {
+                                <span class="badge bg-success">HTTP @log.StatusCode</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Failed: @log.ErrorMessage</span>
+                            }
+                        </td>
+                        <td>@log.SentUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
