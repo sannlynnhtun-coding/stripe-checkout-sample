@@ -7,6 +7,11 @@ builder.Services.AddHttpClient<StripeMockupClient>(client =>
     var baseUrl = builder.Configuration["StripeMockup:BaseUrl"] ?? "http://localhost:5101";
     client.BaseAddress = new Uri(baseUrl);
 });
+builder.Services.AddHttpClient<MyanmarPayMockupClient>(client =>
+{
+    var baseUrl = builder.Configuration["MyanmarPayMockup:BaseUrl"] ?? "http://localhost:5201";
+    client.BaseAddress = new Uri(baseUrl);
+});
 
 var app = builder.Build();
 
