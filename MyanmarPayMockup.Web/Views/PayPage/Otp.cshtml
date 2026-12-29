@@ -5,78 +5,87 @@
     var total = Model.Amount * Model.Quantity;
 }
 
-<div class="container py-5" style="max-width: 540px;">
-    <div class="card border-0 shadow-sm">
-        <div class="card-body p-4">
-            <span class="badge bg-success mb-2">MYANMARPAY MOCKUP</span>
-            <h4 class="mb-1">Step 2: OTP Verification</h4>
-            <p class="text-muted small mb-3">
-                Confirming <strong>@total.ToString("0.00") @Model.Currency</strong> via
-                <strong>@Model.SelectedProvider</strong> (<code>@Model.CustomerPhoneOrAccount</code>).
-            </p>
+<div class="max-w-md mx-auto px-4 py-12">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-[#0b4ea2] text-xs font-bold mb-3">
+            STEP 2 OF 2
+        </span>
+        <h2 class="text-xl font-bold text-slate-900 mb-1">OTP Verification</h2>
+        <p class="text-xs text-slate-500 mb-5">
+            Confirming <strong class="text-slate-800">@total.ToString("0.00") @Model.Currency</strong> via
+            <strong class="text-slate-800">@Model.SelectedProvider</strong> (<span class="font-mono">@Model.CustomerPhoneOrAccount</span>).
+        </p>
 
-            @if (TempData["OtpError"] != null)
-            {
-                <div class="alert alert-danger py-2 small">@TempData["OtpError"]</div>
-            }
+        @if (TempData["OtpError"] != null)
+        {
+            <div class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                @TempData["OtpError"]
+            </div>
+        }
 
-            <form asp-controller="PayPage" asp-action="Complete" asp-route-id="@Model.Id" method="post">
-                @Html.AntiForgeryToken()
+        <form asp-controller="PayPage" asp-action="Complete" asp-route-id="@Model.Id" method="post" class="space-y-4">
+            @Html.AntiForgeryToken()
 
-                <div class="mb-3">
-                    <label class="form-label fw-semibold">Enter 6-digit OTP Code</label>
-                    <div class="input-group">
-                        <input type="text"
-                               name="otpCode"
-                               class="form-control form-control-lg text-center fw-bold"
-                               placeholder="000000"
-                               maxlength="6"
-                               autofocus
-                               required />
-                        <button type="button" id="resendOtpBtn" class="btn btn-outline-primary">
-                            Resend OTP
-                        </button>
-                    </div>
+            <div>
+                <label class="block text-xs font-medium text-slate-700 mb-1.5">Enter 6-digit OTP Code</label>
+                <div class="flex gap-2">
+                    <input type="text"
+                           name="otpCode"
+                           placeholder="000000"
+                           maxlength="6"
+                           autofocus
+                           required
+                           class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 text-center text-lg font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-[#0b4ea2] focus:border-[#0b4ea2]" />
+                    <button type="button" id="resendOtpBtn"
+                            class="px-3.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-[#0b4ea2] transition-colors">
+                        Resend
+                    </button>
                 </div>
+            </div>
 
-                <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
-                    Verify &amp; Pay @total.ToString("0.00") @Model.Currency
+            <button type="submit"
+                    class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition-colors">
+                Verify &amp; Pay @total.ToString("0.00") @Model.Currency
+            </button>
+        </form>
+
+        <div class="grid grid-cols-2 gap-2 mt-3">
+            <a asp-controller="PayPage" asp-action="Pay" asp-route-id="@Model.Id"
+               class="text-center py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-medium transition-colors">
+                Back
+            </a>
+            <form asp-controller="PayPage" asp-action="Cancel" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit"
+                        class="w-full py-2 px-3 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-medium transition-colors">
+                    Cancel
                 </button>
             </form>
-
-            <div class="d-flex gap-2 mt-2">
-                <a asp-controller="PayPage" asp-action="Pay" asp-route-id="@Model.Id" class="btn btn-outline-secondary w-50">
-                    Back
-                </a>
-                <form asp-controller="PayPage" asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="w-50">
-                    @Html.AntiForgeryToken()
-                    <button type="submit" class="btn btn-outline-danger w-100">
-                        Cancel
-                    </button>
-                </form>
-            </div>
         </div>
     </div>
 </div>
 
-<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
-    <div id="otpToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="d-flex">
-            <div class="toast-body">
-                <strong>MyanmarPay OTP:</strong> <span id="otpToastValue" class="fs-5 text-warning fw-bold">@Model.GeneratedOtp</span>
-            </div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+<!-- Tailwind Toast -->
+<div id="otpToast" class="fixed top-5 right-5 z-50 hidden">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3">
+        <div>
+            <div class="text-[11px] uppercase tracking-wider text-slate-400">MyanmarPay OTP</div>
+            <div id="otpToastValue" class="text-xl font-bold text-amber-400 tracking-widest">@Model.GeneratedOtp</div>
         </div>
+        <button type="button" onclick="document.getElementById('otpToast').classList.add('hidden')"
+                class="text-slate-400 hover:text-white text-lg leading-none ml-2">&times;</button>
     </div>
 </div>
 
 @section Scripts {
     <script>
+        let toastTimer;
         function showOtpToast(otp) {
             document.getElementById('otpToastValue').textContent = otp;
             const toastEl = document.getElementById('otpToast');
-            const toast = new bootstrap.Toast(toastEl, { delay: 15000 });
-            toast.show();
+            toastEl.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 15000);
         }
 
         document.addEventListener('DOMContentLoaded', function () {

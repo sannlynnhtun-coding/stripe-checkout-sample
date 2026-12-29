@@ -2,14 +2,20 @@
     ViewData["Title"] = "Checkout Cancelled";
 }
 
-<div class="container py-5" style="max-width: 600px;">
-    <div class="card shadow-sm border-warning">
-        <div class="card-body p-4 text-center">
-            <h2 class="text-warning mb-3">Checkout Cancelled</h2>
-            <p class="mb-4">
-                You cancelled the payment on the Stripe Mockup checkout page. No charge was made.
-            </p>
-            <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Return to Store</a>
+<div class="max-w-md mx-auto px-4 py-16">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 text-center">
+        <div class="w-14 h-14 rounded-full bg-amber-50 text-amber-600 mx-auto mb-4 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
         </div>
+        <h2 class="text-xl font-bold text-slate-900 mb-2">Checkout Cancelled</h2>
+        <p class="text-sm text-slate-600 mb-6">
+            You cancelled the payment. No charge was made to your account.
+        </p>
+        <a asp-controller="Products" asp-action="Index"
+           class="inline-block w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+            Return to Store
+        </a>
     </div>
 </div>

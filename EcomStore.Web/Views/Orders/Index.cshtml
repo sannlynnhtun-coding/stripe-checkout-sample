@@ -4,47 +4,59 @@
     ViewData["Title"] = "Orders";
 }
 
-<div class="container py-4">
-    <h2 class="mb-3">Orders</h2>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">Orders</h1>
+            <p class="text-sm text-slate-500">Track one-time and subscription checkout orders.</p>
+        </div>
+        <a asp-controller="Products" asp-action="Index" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+            New Order
+        </a>
+    </div>
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">No orders yet. Visit the <a asp-controller="Products" asp-action="Index">Catalog</a> to place an order.</div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600">
+            No orders yet. Visit the <a asp-controller="Products" asp-action="Index" class="text-indigo-600 font-semibold hover:underline">Catalog</a> to place an order.
+        </div>
     }
     else
     {
-        <div class="table-responsive">
-            <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Order No</th>
-                        <th>Product</th>
-                        <th>Qty</th>
-                        <th>Total</th>
-                        <th>Status</th>
-                        <th>Session ID</th>
-                        <th>Created (UTC)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var o in Model)
-                    {
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
                         <tr>
-                            <td><code>@o.OrderNo</code></td>
-                            <td>@o.ProductName</td>
-                            <td>@o.Quantity</td>
-                            <td>@o.TotalAmount.ToString("0.00") @o.Currency</td>
-                            <td>
-                                <span class="badge @(o.OrderStatus == "Paid" ? "bg-success" : o.OrderStatus == "Pending" ? "bg-warning text-dark" : "bg-danger")">
-                                    @o.OrderStatus
-                                </span>
-                            </td>
-                            <td><code>@o.StripeSessionId</code></td>
-                            <td>@o.CreatedDateTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <th class="px-4 py-3 font-semibold">Order No</th>
+                            <th class="px-4 py-3 font-semibold">Product</th>
+                            <th class="px-4 py-3 font-semibold">Qty</th>
+                            <th class="px-4 py-3 font-semibold">Total</th>
+                            <th class="px-4 py-3 font-semibold">Status</th>
+                            <th class="px-4 py-3 font-semibold">Session ID</th>
+                            <th class="px-4 py-3 font-semibold">Created (UTC)</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach (var o in Model)
+                        {
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="px-4 py-3 font-mono text-xs text-slate-700">@o.OrderNo</td>
+                                <td class="px-4 py-3 font-medium text-slate-900">@o.ProductName</td>
+                                <td class="px-4 py-3 text-slate-600">@o.Quantity</td>
+                                <td class="px-4 py-3 font-semibold text-slate-900">@o.TotalAmount.ToString("0.00") @o.Currency</td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium @(o.OrderStatus == "Paid" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : o.OrderStatus == "Pending" ? "bg-amber-50 text-amber-700 border border-amber-200" : "bg-rose-50 text-rose-700 border border-rose-200")">
+                                        @o.OrderStatus
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 font-mono text-xs text-slate-500">@o.StripeSessionId</td>
+                                <td class="px-4 py-3 text-xs text-slate-500">@o.CreatedDateTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
     }
 </div>

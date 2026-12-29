@@ -4,51 +4,60 @@
     ViewData["Title"] = "Subscriptions";
 }
 
-<div class="container py-4">
-    <h2 class="mb-3">Subscriptions</h2>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="mb-6">
+        <h1 class="text-2xl font-bold text-slate-900">Subscriptions</h1>
+        <p class="text-sm text-slate-500">Manage active recurring plans.</p>
+    </div>
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info">No subscriptions yet. Purchase a recurring plan from the <a asp-controller="Products" asp-action="Index">Catalog</a>.</div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-600">
+            No subscriptions yet. Purchase a recurring plan from the <a asp-controller="Products" asp-action="Index" class="text-indigo-600 font-semibold hover:underline">Catalog</a>.
+        </div>
     }
     else
     {
-        <div class="table-responsive">
-            <table class="table table-bordered align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Plan</th>
-                        <th>Stripe Subscription ID</th>
-                        <th>Status</th>
-                        <th>Created (UTC)</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var s in Model)
-                    {
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
                         <tr>
-                            <td>@s.ProductName</td>
-                            <td><code>@s.StripeSubscriptionId</code></td>
-                            <td>
-                                <span class="badge @(s.SubscriptionStatus == "Active" ? "bg-success" : "bg-secondary")">
-                                    @s.SubscriptionStatus
-                                </span>
-                            </td>
-                            <td>@s.CreatedDateTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
-                            <td>
-                                @if (s.SubscriptionStatus == "Active")
-                                {
-                                    <form asp-controller="Subscriptions" asp-action="Cancel" asp-route-id="@s.SubscriptionId" method="post">
-                                        @Html.AntiForgeryToken()
-                                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
-                                    </form>
-                                }
-                            </td>
+                            <th class="px-4 py-3 font-semibold">Plan</th>
+                            <th class="px-4 py-3 font-semibold">Subscription ID</th>
+                            <th class="px-4 py-3 font-semibold">Status</th>
+                            <th class="px-4 py-3 font-semibold">Created (UTC)</th>
+                            <th class="px-4 py-3 font-semibold">Action</th>
                         </tr>
-                    }
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach (var s in Model)
+                        {
+                            <tr class="hover:bg-slate-50/60">
+                                <td class="px-4 py-3 font-medium text-slate-900">@s.ProductName</td>
+                                <td class="px-4 py-3 font-mono text-xs text-slate-500">@s.StripeSubscriptionId</td>
+                                <td class="px-4 py-3">
+                                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium @(s.SubscriptionStatus == "Active" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-600 border border-slate-200")">
+                                        @s.SubscriptionStatus
+                                    </span>
+                                </td>
+                                <td class="px-4 py-3 text-xs text-slate-500">@s.CreatedDateTime.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                <td class="px-4 py-3">
+                                    @if (s.SubscriptionStatus == "Active")
+                                    {
+                                        <form asp-controller="Subscriptions" asp-action="Cancel" asp-route-id="@s.SubscriptionId" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="px-3 py-1 rounded-lg border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-colors">
+                                                Cancel
+                                            </button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
         </div>
     }
 </div>

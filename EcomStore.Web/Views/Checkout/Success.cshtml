@@ -9,69 +9,69 @@
     var txNo = !string.IsNullOrWhiteSpace(Model?.StripePaymentIntentId) ? Model.StripePaymentIntentId : sessionId;
 }
 
-<div class="container py-4" style="max-width: 440px;">
-    <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 12px;">
-        <div class="d-flex align-items-center px-3 py-3 text-white" style="background-color: #0b4ea2;">
-            <a asp-controller="Products" asp-action="Index" class="text-white text-decoration-none me-3 fs-5" title="Back to Store">
+<div class="max-w-md mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+        <div class="bg-[#0b4ea2] text-white px-4 py-3.5 flex items-center gap-3">
+            <a asp-controller="Products" asp-action="Index" class="text-white/90 hover:text-white text-lg leading-none" title="Back to Store">
                 &larr;
             </a>
-            <span class="fs-5 fw-semibold">Details</span>
+            <span class="font-semibold text-base">Details</span>
         </div>
 
-        <div class="card-body p-4 bg-white">
-            <div class="text-center mb-4">
-                <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
-                     style="width: 64px; height: 64px; background-color: #0b4ea2;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" viewBox="0 0 16 16">
-                        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
+        <div class="p-6">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 rounded-full bg-[#0b4ea2] mx-auto mb-3 flex items-center justify-center shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
-
-                <div class="text-muted mb-1">Payment Successful</div>
-                <div class="fw-bold" style="font-size: 2rem; letter-spacing: -0.5px;">
-                    @amountText <span class="fs-6 fw-normal text-muted">(@currency)</span>
+                <p class="text-sm text-slate-500 mb-1">Payment Successful</p>
+                <div class="text-3xl font-bold text-slate-900 tracking-tight">
+                    @amountText <span class="text-sm font-normal text-slate-500">(@currency)</span>
                 </div>
             </div>
 
-            <hr class="text-muted opacity-25 my-3" />
-
-            <div class="d-flex justify-content-between py-2 small">
-                <span class="text-muted">Transaction Time</span>
-                <span class="fw-medium text-dark">@txTime</span>
+            <div class="border-t border-slate-100 pt-4 space-y-3 text-sm">
+                <div class="flex justify-between gap-4">
+                    <span class="text-slate-500">Transaction Time</span>
+                    <span class="font-medium text-slate-900 text-right">@txTime</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <span class="text-slate-500 shrink-0">Transaction No.</span>
+                    <span class="font-medium text-slate-900 text-right break-all">@txNo</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <span class="text-slate-500">Transaction Type</span>
+                    <span class="font-medium text-slate-900 text-right">Payment</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <span class="text-slate-500">Order No.</span>
+                    <span class="font-medium text-slate-900 text-right">@(Model?.OrderNo ?? "-")</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <span class="text-slate-500">Amount</span>
+                    <span class="font-medium text-slate-900 text-right">@amountText @currency</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                    <span class="text-slate-500">Notes</span>
+                    <span class="font-medium text-slate-900 text-right">@(Model?.ProductName ?? "EcomStore Checkout")</span>
+                </div>
             </div>
 
-            <div class="d-flex justify-content-between py-2 small">
-                <span class="text-muted">Transaction No.</span>
-                <span class="fw-medium text-dark text-break ms-3 text-end">@txNo</span>
-            </div>
-
-            <div class="d-flex justify-content-between py-2 small">
-                <span class="text-muted">Transaction Type</span>
-                <span class="fw-medium text-dark">Payment</span>
-            </div>
-
-            <div class="d-flex justify-content-between py-2 small">
-                <span class="text-muted">Order No.</span>
-                <span class="fw-medium text-dark">@(Model?.OrderNo ?? "-")</span>
-            </div>
-
-            <div class="d-flex justify-content-between py-2 small">
-                <span class="text-muted">Amount</span>
-                <span class="fw-medium text-dark">@amountText @currency</span>
-            </div>
-
-            <div class="d-flex justify-content-between py-2 small">
-                <span class="text-muted">Notes</span>
-                <span class="fw-medium text-dark text-end">@(Model?.ProductName ?? "EcomStore Checkout")</span>
-            </div>
-
-            <div class="d-grid gap-2 mt-4">
-                <a asp-controller="Orders" asp-action="Index" class="btn btn-primary" style="background-color: #0b4ea2; border-color: #0b4ea2;">
+            <div class="mt-6 space-y-2">
+                <a asp-controller="Orders" asp-action="Index"
+                   class="block w-full text-center py-2.5 px-4 rounded-xl bg-[#0b4ea2] hover:bg-[#093f84] text-white text-sm font-semibold transition-colors">
                     View Orders
                 </a>
-                <div class="d-flex gap-2">
-                    <a asp-controller="Subscriptions" asp-action="Index" class="btn btn-outline-secondary w-50 btn-sm">Subscriptions</a>
-                    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary w-50 btn-sm">Back to Store</a>
+                <div class="grid grid-cols-2 gap-2">
+                    <a asp-controller="Subscriptions" asp-action="Index"
+                       class="block text-center py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+                        Subscriptions
+                    </a>
+                    <a asp-controller="Products" asp-action="Index"
+                       class="block text-center py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition-colors">
+                        Back to Store
+                    </a>
                 </div>
             </div>
         </div>

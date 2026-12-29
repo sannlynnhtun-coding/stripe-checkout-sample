@@ -4,47 +4,55 @@
     ViewData["Title"] = "Store Catalog";
 }
 
-<div class="container py-4">
-    <div class="mb-4">
-        <h2 class="mb-1">EcomStore Catalog</h2>
-        <p class="text-muted">Select a one-time license or recurring subscription to test Stripe Mockup Checkout.</p>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold tracking-wide uppercase mb-3">
+            Digital Products &amp; Plans
+        </span>
+        <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3">
+            Choose your license or plan
+        </h1>
+        <p class="text-slate-600 text-base">
+            Pay securely with <strong>Stripe</strong> or <strong>MyanmarPay</strong> (KBZPay, AYA Pay, WavePay, uabPay &amp; Myanmar Banks).
+        </p>
     </div>
 
-    <div class="row g-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         @foreach (var item in Model)
         {
-            <div class="col-md-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <h5 class="card-title mb-0">@item.ProductName</h5>
-                            <span class="badge @(item.PriceType == "Recurring" ? "bg-info text-dark" : "bg-secondary")">
-                                @item.PriceType
-                            </span>
-                        </div>
-
-                        <p class="card-text text-muted small">@item.Description</p>
-
-                        <h3 class="mt-auto mb-3">
-                            $@item.Amount.ToString("0.00")
-                            <small class="fs-6 text-muted">
-                                @item.Currency@(item.PriceType == "Recurring" ? $" / {item.BillingInterval}" : "")
-                            </small>
-                        </h3>
-
-                        <form asp-controller="Checkout" asp-action="Start" method="post" class="d-grid gap-2">
-                            @Html.AntiForgeryToken()
-                            <input type="hidden" name="productPriceId" value="@item.ProductPriceId" />
-                            <input type="hidden" name="quantity" value="1" />
-                            <button type="submit" name="paymentGateway" value="stripe" class="btn btn-primary w-100">
-                                Pay with Stripe
-                            </button>
-                            <button type="submit" name="paymentGateway" value="myanmarpay" class="btn btn-success w-100">
-                                Pay with MyanmarPay (KBZPay / WavePay / Banks)
-                            </button>
-                        </form>
-                    </div>
+            var isRecurring = item.PriceType == "Recurring";
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <h2 class="text-lg font-semibold text-slate-900">@item.ProductName</h2>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-medium @(isRecurring ? "bg-indigo-50 text-indigo-700 border border-indigo-200" : "bg-slate-100 text-slate-700 border border-slate-200")">
+                        @item.PriceType
+                    </span>
                 </div>
+
+                <p class="text-sm text-slate-600 mb-6 flex-1">@item.Description</p>
+
+                <div class="mb-6">
+                    <span class="text-3xl font-bold text-slate-900">$@item.Amount.ToString("0.00")</span>
+                    <span class="text-sm text-slate-500">
+                        @item.Currency@(isRecurring ? $" / {item.BillingInterval}" : "")
+                    </span>
+                </div>
+
+                <form asp-controller="Checkout" asp-action="Start" method="post" class="space-y-2.5">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="productPriceId" value="@item.ProductPriceId" />
+                    <input type="hidden" name="quantity" value="1" />
+
+                    <button type="submit" name="paymentGateway" value="stripe"
+                            class="w-full py-2.5 px-4 rounded-xl bg-[#635bff] hover:bg-[#5249f5] text-white text-sm font-semibold transition-colors shadow-sm">
+                        Pay with Stripe
+                    </button>
+
+                    <button type="submit" name="paymentGateway" value="myanmarpay"
+                            class="w-full py-2.5 px-4 rounded-xl bg-[#0b4ea2] hover:bg-[#093f84] text-white text-sm font-semibold transition-colors shadow-sm">
+                        Pay with MyanmarPay
+                    </button>
+                </form>
             </div>
         }
     </div>
