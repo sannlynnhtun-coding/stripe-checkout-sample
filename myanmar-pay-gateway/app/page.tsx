@@ -49,6 +49,7 @@ export default function HomePage() {
             <span>MyanmarPay Gateway</span>
           </Link>
           <nav className="flex items-center gap-6 text-sm">
+            <Link href="/docs" className="cobalt-link">Docs</Link>
             <Link href="/register" className="cobalt-link">Register</Link>
             <Link href="/login" className="key key--sm">Sign in</Link>
           </nav>

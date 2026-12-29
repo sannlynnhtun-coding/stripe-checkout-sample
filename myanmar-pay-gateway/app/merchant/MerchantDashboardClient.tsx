@@ -83,7 +83,10 @@ export default function MerchantDashboardClient({ merchant, initialUrls }: Props
             <span className="text-[var(--color-rule-2)]">/</span>
             <span className="text-sm text-[var(--color-ink-2)]">{merchant.businessName}</span>
           </div>
-          <button onClick={logout} className="key key--sm">Sign out</button>
+          <div className="flex items-center gap-4">
+            <Link href="/docs" className="cobalt-link text-sm">Integration docs</Link>
+            <button onClick={logout} className="key key--sm">Sign out</button>
+          </div>
         </div>
       </header>
 
