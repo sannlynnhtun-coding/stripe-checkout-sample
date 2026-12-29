@@ -31,49 +31,110 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-        <h1 className="text-2xl font-bold text-slate-900 mb-1">Merchant Registration</h1>
-        <p className="text-sm text-slate-500 mb-6">Your account will be Pending until approved by Admin.</p>
+    <div className="min-h-screen flex flex-col">
+      <header className="border-b border-[var(--color-rule)] bg-[var(--color-paper)]">
+        <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="font-display font-semibold text-base flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 bg-[var(--color-accent)] inline-block" />
+            <span>MyanmarPay Gateway</span>
+          </Link>
+          <Link href="/login" className="cobalt-link text-sm">Sign in</Link>
+        </div>
+      </header>
 
-        {error && <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">{error}</div>}
-        {message && <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs">{message}</div>}
+      <main className="flex-1 flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md cut p-8">
+          <h1 className="text-2xl mb-1.5">Register merchant</h1>
+          <p className="text-sm text-[var(--color-muted)] mb-6">
+            New accounts start in Pending until approved by a gateway administrator.
+          </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Business / Shop Name</label>
-            <input type="text" required value={form.businessName}
-                   onChange={(e) => setForm({ ...form, businessName: e.target.value })}
-                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Email</label>
-            <input type="email" required value={form.email}
-                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Phone</label>
-            <input type="text" required value={form.phone} placeholder="09xxxxxxxxx"
-                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Password</label>
-            <input type="password" required value={form.password}
-                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <button type="submit" disabled={loading}
-                  className="w-full py-2.5 rounded-xl bg-[#0b4ea2] hover:bg-[#093f84] text-white text-sm font-semibold">
-            {loading ? 'Submitting...' : 'Submit Application'}
-          </button>
-        </form>
+          {error && (
+            <div className="mb-5 p-3.5 cut-sm border-[var(--color-err)] text-[var(--color-err)] text-xs flex items-center gap-2">
+              <span aria-hidden="true">✕</span>
+              <span>{error}</span>
+            </div>
+          )}
+          {message && (
+            <div className="mb-5 p-3.5 cut-sm border-[var(--color-ok)] text-[var(--color-ok)] text-xs flex items-center gap-2">
+              <span aria-hidden="true">✓</span>
+              <span>{message}</span>
+            </div>
+          )}
 
-        <p className="text-xs text-slate-500 text-center mt-5">
-          Already approved? <Link href="/login" className="text-[#0b4ea2] font-semibold hover:underline">Login</Link>
-        </p>
-      </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="businessName" className="block label-grotesk text-xs mb-1.5">
+                Business or shop name
+              </label>
+              <input
+                id="businessName"
+                type="text"
+                required
+                value={form.businessName}
+                onChange={(e) => setForm({ ...form, businessName: e.target.value })}
+                className="field-input"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="email" className="block label-grotesk text-xs mb-1.5">
+                Work email
+              </label>
+              <input
+                id="email"
+                type="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="field-input"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="phone" className="block label-grotesk text-xs mb-1.5">
+                Phone number
+              </label>
+              <input
+                id="phone"
+                type="text"
+                required
+                value={form.phone}
+                placeholder="09xxxxxxxxx"
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                className="field-input font-mono-code"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="password" className="block label-grotesk text-xs mb-1.5">
+                Password
+              </label>
+              <input
+                id="password"
+                type="password"
+                required
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+                className="field-input"
+              />
+            </div>
+
+            <div className="pt-2">
+              <button type="submit" disabled={loading} className="key key--primary w-full">
+                {loading ? 'Submitting application...' : 'Submit application'}
+              </button>
+            </div>
+          </form>
+
+          <p className="text-xs text-[var(--color-muted)] text-center mt-6 pt-5 border-t border-[var(--color-rule)]">
+            Already approved?{' '}
+            <Link href="/login" className="cobalt-link font-medium">
+              Sign in to portal
+            </Link>
+          </p>
+        </div>
+      </main>
     </div>
   );
 }

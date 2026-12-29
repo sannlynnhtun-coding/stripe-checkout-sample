@@ -1,62 +1,29 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: {
-    default: "MyanmarPay Gateway — Myanmar Payment Gateway for Merchants",
-    template: "%s | MyanmarPay Gateway",
-  },
-  description:
-    "Accept KBZPay, AYA Pay, WavePay, uabPay, CB Pay, and Myanmar Banks. Register your shop, get approved by Admin, verify your callback URLs, and start accepting payments.",
-  keywords: [
-    "MyanmarPay Gateway",
-    "Myanmar Payment Gateway",
-    "KBZPay",
-    "AYA Pay",
-    "WavePay",
-    "uabPay",
-    "CB Pay",
-    "Merchant Payments",
-  ],
-  icons: {
-    icon: "/logo.svg",
-    shortcut: "/logo.svg",
-    apple: "/logo.svg",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    siteName: "MyanmarPay Gateway",
-    title: "MyanmarPay Gateway — Myanmar Payment Gateway for Merchants",
-    description:
-      "Accept KBZPay, AYA Pay, WavePay, uabPay, CB Pay, and Myanmar Banks in one unified merchant integration.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "MyanmarPay Gateway — Myanmar Payment Gateway for Merchants",
-    description:
-      "Accept KBZPay, AYA Pay, WavePay, uabPay, CB Pay, and Myanmar Banks in one unified merchant integration.",
-  },
+  title: 'MyanmarPay Gateway',
+  description: 'Merchant onboarding, URL verification, and Myanmar wallet & bank payment API.',
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased">
+        {children}
+      </body>
     </html>
   );
 }
