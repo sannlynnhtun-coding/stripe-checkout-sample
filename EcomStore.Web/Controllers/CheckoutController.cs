@@ -77,7 +77,11 @@ public class CheckoutController : Controller
     public IActionResult Success(string? session_id)
     {
         ViewBag.SessionId = session_id;
-        return View();
+        var order = string.IsNullOrWhiteSpace(session_id)
+            ? null
+            : _store.GetOrders().FirstOrDefault(x => x.StripeSessionId == session_id);
+
+        return View(order);
     }
 
     [HttpGet]
