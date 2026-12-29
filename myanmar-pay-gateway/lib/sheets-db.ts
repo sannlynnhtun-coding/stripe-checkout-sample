@@ -17,10 +17,25 @@ function isSheetsConfigured(): boolean {
   );
 }
 
+function cleanEnv(value: string | undefined): string {
+  if (!value) return '';
+  let v = value.trim();
+  if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+    v = v.slice(1, -1);
+  }
+  return v.trim();
+}
+
+function getSpreadsheetId(): string {
+  return cleanEnv(process.env.GOOGLE_SPREADSHEET_ID);
+}
+
 async function getSheetsClient() {
+  const email = cleanEnv(process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL);
+  const key = cleanEnv(process.env.GOOGLE_PRIVATE_KEY).replace(/\\n/g, '\n');
   const auth = new google.auth.JWT({
-    email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim(),
-    key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n').trim(),
+    email,
+    key,
     scopes: ['https://www.googleapis.com/auth/spreadsheets'],
   });
   return google.sheets({ version: 'v4', auth });
@@ -29,7 +44,7 @@ async function getSheetsClient() {
 async function readSheetRows(sheetName: string): Promise<string[][]> {
   const sheets = await getSheetsClient();
   const res = await sheets.spreadsheets.values.get({
-    spreadsheetId: process.env.GOOGLE_SPREADSHEET_ID,
+    spreadsheetId: getSpreadsheetId(),
     range: `${sheetName}!A2:Z`,
   });
   return (res.data.values as string[][]) ?? [];
@@ -38,7 +53,7 @@ async function readSheetRows(sheetName: string): Promise<string[][]> {
 async function appendSheetRow(sheetName: string, values: (string | number | boolean)[]) {
   const sheets = await getSheetsClient();
   await sheets.spreadsheets.values.append({
-    spreadsheetId: process.env.GOOGLE_SPREADSHEET_ID,
+    spreadsheetId: getSpreadsheetId(),
     range: `${sheetName}!A:Z`,
     valueInputOption: 'RAW',
     requestBody: { values: [values] },
@@ -49,7 +64,7 @@ async function updateSheetRow(sheetName: string, rowIndexZeroBased: number, valu
   const sheets = await getSheetsClient();
   const rowNumber = rowIndexZeroBased + 2; // +1 for 1-based, +1 for header row
   await sheets.spreadsheets.values.update({
-    spreadsheetId: process.env.GOOGLE_SPREADSHEET_ID,
+    spreadsheetId: getSpreadsheetId(),
     range: `${sheetName}!A${rowNumber}:Z${rowNumber}`,
     valueInputOption: 'RAW',
     requestBody: { values: [values] },
