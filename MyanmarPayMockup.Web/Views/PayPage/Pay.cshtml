@@ -40,14 +40,9 @@
         <div class="col-md-7">
             <div class="card border-0 shadow-sm">
                 <div class="card-body p-4">
-                    <h4 class="mb-3">Select Myanmar Wallet or Bank</h4>
+                    <h4 class="mb-3">Step 1: Select Myanmar Wallet or Bank</h4>
 
-                    @if (TempData["OtpError"] != null)
-                    {
-                        <div class="alert alert-danger py-2 small">@TempData["OtpError"]</div>
-                    }
-
-                    <form asp-controller="PayPage" asp-action="Complete" asp-route-id="@Model.Id" method="post">
+                    <form asp-controller="PayPage" asp-action="RequestOtp" asp-route-id="@Model.Id" method="post">
                         @Html.AntiForgeryToken()
 
                         <div class="mb-3">
@@ -76,32 +71,16 @@
 
                         <div class="mb-3">
                             <label class="form-label">Phone Number or Bank Account</label>
-                            <div class="input-group">
-                                <input type="text"
-                                       name="phoneOrAccount"
-                                       class="form-control"
-                                       value="09 790 123 456"
-                                       placeholder="09xxxxxxxxx or Account No"
-                                       required />
-                                <button type="button" id="sendOtpBtn" class="btn btn-outline-primary">
-                                    Send OTP
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label">OTP Code (6-digit)</label>
                             <input type="text"
-                                   name="otpCode"
-                                   id="otpCodeInput"
+                                   name="phoneOrAccount"
                                    class="form-control"
-                                   placeholder="Click 'Send OTP' to generate"
-                                   maxlength="6"
+                                   value="09 790 123 456"
+                                   placeholder="09xxxxxxxxx or Account No"
                                    required />
                         </div>
 
-                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
-                            Pay @total.ToString("0.00") @Model.Currency Now
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                            Continue to OTP Verification
                         </button>
                     </form>
 
@@ -116,29 +95,3 @@
         </div>
     </div>
 </div>
-
-<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1080;">
-    <div id="otpToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="d-flex">
-            <div class="toast-body">
-                <strong>MyanmarPay OTP:</strong> <span id="otpToastValue" class="fs-5 text-warning fw-bold"></span>
-            </div>
-            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        document.getElementById('sendOtpBtn').addEventListener('click', async function () {
-            const response = await fetch('/pay/@Model.Id/send-otp', { method: 'POST' });
-            if (!response.ok) return;
-
-            const data = await response.json();
-            document.getElementById('otpToastValue').textContent = data.otp;
-            const toastEl = document.getElementById('otpToast');
-            const toast = new bootstrap.Toast(toastEl, { delay: 15000 });
-            toast.show();
-        });
-    </script>
-}

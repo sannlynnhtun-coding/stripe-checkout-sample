@@ -25,6 +25,34 @@ public class PayPageController : Controller
         return View(session);
     }
 
+    [HttpPost("{id}/request-otp")]
+    [ValidateAntiForgeryToken]
+    public IActionResult RequestOtp(string id, string provider, string phoneOrAccount)
+    {
+        var session = _store.GetSession(id);
+        if (session is null)
+            return NotFound();
+
+        session.SelectedProvider = string.IsNullOrWhiteSpace(provider) ? "KBZPay" : provider;
+        session.CustomerPhoneOrAccount = phoneOrAccount;
+        session.GeneratedOtp = Random.Shared.Next(100000, 999999).ToString();
+
+        return RedirectToAction(nameof(Otp), new { id });
+    }
+
+    [HttpGet("{id}/otp")]
+    public IActionResult Otp(string id)
+    {
+        var session = _store.GetSession(id);
+        if (session is null)
+            return NotFound("MyanmarPay session not found.");
+
+        if (string.IsNullOrWhiteSpace(session.GeneratedOtp))
+            return RedirectToAction(nameof(Pay), new { id });
+
+        return View(session);
+    }
+
     [HttpPost("{id}/send-otp")]
     public IActionResult SendOtp(string id)
     {
@@ -40,7 +68,7 @@ public class PayPageController : Controller
 
     [HttpPost("{id}/complete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Complete(string id, string provider, string phoneOrAccount, string? otpCode)
+    public async Task<IActionResult> Complete(string id, string? otpCode)
     {
         var session = _store.GetSession(id);
         if (session is null)
@@ -49,15 +77,13 @@ public class PayPageController : Controller
         if (string.IsNullOrWhiteSpace(session.GeneratedOtp) ||
             !string.Equals(otpCode?.Trim(), session.GeneratedOtp, StringComparison.Ordinal))
         {
-            TempData["OtpError"] = "Invalid or missing OTP. Click 'Send OTP' and enter the 6-digit code.";
-            return RedirectToAction(nameof(Pay), new { id });
+            TempData["OtpError"] = "Invalid or missing OTP. Please enter the 6-digit code.";
+            return RedirectToAction(nameof(Otp), new { id });
         }
 
         if (session.Status == "open")
         {
             session.Status = "complete";
-            session.SelectedProvider = string.IsNullOrWhiteSpace(provider) ? "KBZPay" : provider;
-            session.CustomerPhoneOrAccount = phoneOrAccount;
             session.TransactionRef = $"MMTX-{DateTime.UtcNow:yyyyMMddHHmmss}-{Guid.NewGuid():N}"[..24];
 
             await _webhookService.DispatchPaymentCompletedAsync(session);
